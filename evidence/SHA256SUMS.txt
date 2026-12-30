@@ -1,0 +1,13 @@
+# Cryptographic Verification Manifest — Multi-AI Android Triggered VMs & RASP Audit (2026-12-30)
+# Raw proprietary binaries are intentionally omitted (DMCA-safe). Match hashes locally via REPRODUCE.md.
+002125268202d3d78b7336ad40b2a99dcca2b5818bdbe6eb54cb157f2203407f  anthropic/tables.bin  # 59190 bytes, entropy=7.9968
+9e1b5f07bd5774e3f79e5153f2836b55ada787593cfe83f3a4d3c2171971169c  google_droidguard/gms_95D18CA2_the.apk  # 344671 bytes, entropy=6.6183
+09b4da6f5616d55c88a0039f9aa2f9673b9d2bc2b27cc14711227618d38b7a1d  google_droidguard/libd7C385AEB9A59.so  # 281872 bytes, entropy=6.9725
+6d02cb17b9ea4f9e68a5b5790a9148369e3011922ee7c7548053865d54b7da38  google_droidguard/capcut_22794CBC_pcam.jar  # 410207 bytes, entropy=6.5020
+d06b5a40fd9ddaf7069f7e18ef30c1bddfd003eaabc60ab42f0728c5cb690fe9  google_droidguard/libd626B26297664.so  # 348752 bytes, entropy=6.7344
+2ac8772e04c87805f3f618f0d23ac784c9d0591314f393b4613daa338976e071  bytedance_metasec/tiktok_task_209.m  # 88078 bytes, entropy=5.3718
+83979e4d84c578b792d5b6e42728e3d517929e87251aa62571b53ce5241ae40d  bytedance_metasec/tiktok_task_238.m  # 86593 bytes, entropy=5.3947
+eb658e11bda2c6e94555ab1cc852bd874ff2aa566975d7fcfc32072dfd8fa59a  bytedance_metasec/tiktok_libmetasec_ov.so  # 1832712 bytes, entropy=6.5854
+8f2e99b02da2fbe7b1de5ec96bac94c81e3a484656765dfb48c180f7fbf14894  openai_chatgpt/libpersonaintegrity.so  # 469640 bytes, entropy=6.5467
+73c763398d9d92f2d83e907e399d5194ec40c1826c7fd39eac256a71a85b9b6c  openai_chatgpt/libopenai_xplat_export.so  # 9388104 bytes, entropy=6.6460
+5d5abc3a666971264c357e01e20baba35f9d8c44a0ea811ba605efb164230ea5  openai_chatgpt/bytecode.valdiarchive  # 8367820 bytes, entropy=4.7336

@@ -97,7 +97,11 @@ A disciplined forensic audit must **never** lump benign WASM parsers, standard P
 | Path | Description |
 |---|---|
 | [`REPORT.md`](./REPORT.md) | Complete technical forensic report with DEX classes, ELF exports/imports, SHA-256 digests, XOR-`0x08` WASI decoding proof, Keystore audit, and Tier 2/3 verifications |
+| [`REPRODUCE.md`](./REPRODUCE.md) | Step-by-step commands to independently extract each artifact from your own APKs/device and verify every hash, symbol, and XOR-`0x08` decode |
 | [`evidence/multi_ai_evidence_sanitized.json`](./evidence/multi_ai_evidence_sanitized.json) | Machine-readable, zero-PII structured forensic dataset covering all 20 packages, 4 Tier-1 engines, and Tier 2/3 classifications |
+| [`evidence/SHA256SUMS.txt`](./evidence/SHA256SUMS.txt) | Exact SHA-256 cryptographic verification manifest for all Tier-1 artifacts (DMCA-safe — no raw binaries redistributed) |
+| [`evidence/hex_and_xor_proofs.txt`](./evidence/hex_and_xor_proofs.txt) | DMCA-safe 64-byte ELF/archive header proofs, Protobuf TLV layout, and exact byte offsets of XOR-`0x08` decoded WASI/WASM symbols & `persona-egm8/v1` markers |
+| [`evidence/elf_and_dex_symbol_tables.json`](./evidence/elf_and_dex_symbol_tables.json) | Complete factual ELF dynamic export & import tables for `libd7C385AEB9A59.so`, `libd626B26297664.so`, `libpersonaintegrity.so`, `libmetasec_ov.so`, and `libopenai_xplat_export.so` |
 | [`scripts/scan_android_ai_vms.py`](./scripts/scan_android_ai_vms.py) | Standalone, zero-dependency, read-only Python 3 scanner to inspect rooted Android devices (`--live`) or extracted APKs (`--apk`) for all 4 engines |
 | [`assets/social-preview.png`](./assets/social-preview.png) | Publication OpenGraph overview card (`1280×640`) |
 
