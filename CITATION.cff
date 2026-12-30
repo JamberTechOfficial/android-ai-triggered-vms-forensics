@@ -8,6 +8,7 @@ authors:
 repository-code: "https://github.com/JamberTechOfficial/android-ai-triggered-vms-forensics"
 url: "https://github.com/JamberTechOfficial/android-ai-triggered-vms-forensics"
 version: "1.2.0"
+doi: "10.5281/zenodo.25800986"
 date-released: "2026-12-30"
 keywords:
   - android-forensics

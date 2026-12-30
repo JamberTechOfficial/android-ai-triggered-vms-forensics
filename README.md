@@ -2,7 +2,8 @@
 
 ![Beyond Umber Finch — Android Multi-AI Server-Triggered VMs & RASP Audit](./assets/social-preview.png)
 
-[![Release v1.0.0](https://img.shields.io/badge/release-v1.0.0-22c55e?style=flat-square)](https://github.com/JamberTechOfficial/android-ai-triggered-vms-forensics/releases/tag/v1.0.0)
+[![Release v1.2.0](https://img.shields.io/badge/release-v1.2.0-22c55e?style=flat-square)](https://github.com/JamberTechOfficial/android-ai-triggered-vms-forensics/releases/tag/v1.2.0)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25800986.svg)](https://doi.org/10.5281/zenodo.25800986)
 [![Scope](https://img.shields.io/badge/Scanned-20%20AI%20Apps%20%2B%208%20WebAPKs%20%2B%202%20CLIs-3b82f6?style=flat-square)](#audit-scope)
 [![Tier 1 Engines](https://img.shields.io/badge/Tier%201%20Dynamic%20VMs%20%2F%20RASP-4%20Found%20(3%20Active)-ef4444?style=flat-square)](#tier-1-comparison-matrix)
 [![Companion Repo](https://img.shields.io/badge/Part%201-Umber%20Finch%20Android-f59e0b?style=flat-square)](https://github.com/JamberTechOfficial/umber-finch-android-forensics)

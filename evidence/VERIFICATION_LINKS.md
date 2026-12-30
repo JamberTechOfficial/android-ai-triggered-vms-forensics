@@ -21,5 +21,8 @@ Independent researchers can obtain unmodified official APKs directly via Google 
 - `com.lemon.lvoverseas` (`versionCode: 20801600`)
 - `com.google.android.gms` (`versionCode: 265031029`)
 
-## 3. Academic Archiving (Zenodo DOI Ready)
-This repository includes [`CITATION.cff`](../CITATION.cff) and [`.zenodo.json`](../.zenodo.json). Enabling the GitHub ↔ [Zenodo](https://zenodo.org) integration automatically mints a permanent, citable academic DOI for each release (written reports, sanitized JSON, symbol tables, and scanner scripts — zero proprietary binaries).
+## 3. Permanent Academic Archive (CERN / Zenodo DOI)
+- **Version DOI (`v1.2.0`):** [`10.5281/zenodo.25800986`](https://doi.org/10.5281/zenodo.25800986) ([Zenodo Record](https://zenodo.org/records/25800986))
+- **Concept DOI (All Versions):** [`10.5281/zenodo.25800985`](https://doi.org/10.5281/zenodo.25800985)
+- **Companion Part 1 DOI:** [`10.5281/zenodo.25800982`](https://doi.org/10.5281/zenodo.25800982)
+- **Citation Metadata:** [`CITATION.cff`](../CITATION.cff) & [`.zenodo.json`](../.zenodo.json) (reports, sanitized JSON, symbol tables, and scanner scripts — zero proprietary binaries).
