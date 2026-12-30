@@ -1,0 +1,402 @@
+{
+  "metadata": {
+    "title": "Android AI Server-Triggered VMs, Dynamic Payload Engines & Native RASP Forensic Audit",
+    "audit_date_utc": "2026-12-30T16:35:00Z",
+    "device_profile": {
+      "model": "Samsung Galaxy S20 (SM-G980F)",
+      "os": "Android 13 (API 33)",
+      "privileges": "Rooted forensic inspection (uid=0, read-only analysis)",
+      "pii_redaction": "All user emails, account UUIDs, OAuth/DPoP identifiers, exact device build fingerprints, and personal WebAPK origins have been redacted."
+    },
+    "scope": {
+      "android_ai_and_runtime_packages_scanned": 20,
+      "android_keystore_uids_audited": 14,
+      "chrome_webapks_audited": 8,
+      "local_termux_ai_clis_audited": 2,
+      "device_wide_dynamic_vm_cache_sweep": [
+        "/data/user/0/*/app_dg_cache",
+        "/data/user/0/*/app_pccache",
+        "/data/user/0/*/files/.msdata",
+        "/data/user/0/*/files/valdi*"
+      ]
+    }
+  },
+  "tier_1_server_triggered_vms_and_rasp": [
+    {
+      "id": "google-droidguard",
+      "vendor": "Google",
+      "engine_name": "DroidGuard (Polymorphic Server-Pushed Native VM + Third-Party pcam.jar Injection)",
+      "packages": [
+        "com.google.android.gms",
+        "com.android.vending",
+        "com.google.android.youtube",
+        "18 third-party apps via app_pccache (including com.lemon.lvoverseas / CapCut)"
+      ],
+      "live_status_on_device": "ACTIVE (executed 2026-12-30T16:07:48Z)",
+      "trigger_mechanism": "Invoked on-demand by Gemini / Google App, Google SafetyCore (hades_persephone_risk), Play Integrity callers (ChatGPT, Suno, Whisk via fast flow), and Google Ads (ad_attest).",
+      "payload_delivery": "Server dynamically pushes signed polymorphic mini-APKs (the.apk / pcam.jar, 344-410 KB) containing a differently named native VM shared library (libd<12-HEX>.so) per build.",
+      "execution_engine": "DexClassLoader -> ART compilation (the.odex / the.vdex) + obfuscated native JNI VM (libd<12-HEX>.so).",
+      "verified_artifacts": {
+        "gms_cache_builds": [
+          {
+            "cache_hash": "95D18CA2AB3796263A81495A676A815A478D0767",
+            "apk_size_bytes": 344671,
+            "native_lib": "libd7C385AEB9A59.so",
+            "native_lib_size_bytes": 281872,
+            "native_lib_entropy": 6.9725,
+            "native_lib_sha256": "09b4da6f5616d55c88a0039f9aa2f9673b9d2bc2b27cc14711227618d38b7a1d",
+            "last_executed_utc": "2026-12-30T16:07:48Z"
+          },
+          {
+            "cache_hash": "6A92237061178548AFBE58EEE2E20B8F52A34F6A",
+            "apk_size_bytes": 344671,
+            "native_lib": "libdF9E877526B21.so",
+            "native_lib_size_bytes": 281840,
+            "last_executed_utc": "2026-12-10T18:43:33Z"
+          },
+          {
+            "cache_hash": "B793C3510B601C36846F6484DC6066524724AC59",
+            "apk_size_bytes": 344671,
+            "native_lib": "libdAA3CC40A9882.so",
+            "native_lib_size_bytes": 281872,
+            "last_executed_utc": "2026-12-17T21:47:01Z"
+          },
+          {
+            "cache_hash": "4649CC62441432C82B6AB570127A388D61F331E7",
+            "apk_size_bytes": 361055,
+            "native_lib": "libdF3C3742283BF.so",
+            "native_lib_size_bytes": 298224,
+            "last_executed_utc": "2026-12-16T15:37:36Z"
+          }
+        ],
+        "dex_classes": [
+          "Lcom/google/android/build/data/PropertiesServiceHolder;",
+          "Lcom/google/ccc/abuse/droidguard/DroidGuard$RuntimeEnvironment;",
+          "Lcom/google/ccc/abuse/droidguard/DroidGuard;",
+          "Lcom/google/ccc/abuse/droidguard/a;",
+          "Lcom/google/ccc/abuse/droidguard/droidguasso/a;",
+          "Lcom/google/ccc/abuse/droidguard/droidguasso/b;",
+          "Lcom/google/ccc/abuse/droidguard/droidguasso/c;",
+          "Lcom/google/ccc/abuse/droidguard/droidguasso/d;",
+          "Lcom/google/ccc/abuse/droidguard/droidguasso/e;",
+          "Lcom/google/ccc/abuse/droidguard/droidguasso/f;",
+          "Lcom/google/ccc/abuse/droidguard/droidguasso/g;",
+          "Lcom/google/ccc/abuse/droidguard/droidguasso/h;",
+          "Lcom/google/ccc/abuse/droidguard/droidguasso/i;",
+          "Lcom/google/ccc/abuse/droidguard/droidguasso/j;",
+          "Lcom/google/ccc/abuse/droidguard/droidguasso/k;",
+          "Lcom/google/ccc/abuse/droidguard/droidguasso/l;",
+          "Lcom/google/ccc/abuse/droidguard/events/a;",
+          "Lcom/google/ccc/abuse/droidguard/events/b;",
+          "Lcom/google/ccc/abuse/droidguard/events/f;",
+          "Lcom/google/ccc/abuse/droidguard/events/c;",
+          "Lcom/google/ccc/abuse/droidguard/events/d;",
+          "Lcom/google/ccc/abuse/droidguard/events/e;",
+          "Lcom/google/ccc/abuse/droidguard/events/g$$ExternalSyntheticApiModelOutline0;",
+          "Lcom/google/ccc/abuse/droidguard/events/g;"
+        ],
+        "elf_exports": [
+          "JNI_OnLoad",
+          "Java_com_google_ccc_abuse_droidguard_DroidGuard_initNative",
+          "Java_com_google_ccc_abuse_droidguard_DroidGuard_closeNative",
+          "__clear_cache"
+        ],
+        "notable_elf_imports": [
+          "dlsym",
+          "syscall",
+          "mmap",
+          "mremap",
+          "open",
+          "environ",
+          "__system_property_get",
+          "arc4random",
+          "getauxval"
+        ],
+        "dg_db_active_flows_redacted": [
+          "hades_persephone_risk/<redacted-device-fingerprint> -> 95D18CA2AB3796263A81495A676A815A478D0767",
+          "fast/<redacted-device-fingerprint> -> 95D18CA2AB3796263A81495A676A815A478D0767",
+          "ad_attest/<redacted-device-fingerprint> -> 95D18CA2AB3796263A81495A676A815A478D0767"
+        ],
+        "third_party_pcam_spread": {
+          "total_apps_with_app_pccache": 18,
+          "example_ai_video_app": "com.lemon.lvoverseas (CapCut)",
+          "capcut_pcam_jars": [
+            {
+              "cache_hash": "22794CBC092B28F200C193832CA41FB745F9BAD7",
+              "jar_size_bytes": 410207,
+              "native_lib": "libd626B26297664.so",
+              "native_lib_size_bytes": 348752,
+              "defined_classes_verified_identical_to_droidguard": true
+            },
+            {
+              "cache_hash": "E4CEC59D8DB88AEF98B16746D9F18C0D9FE938D9",
+              "jar_size_bytes": 361055,
+              "native_lib": "libdC15DF865DA03.so",
+              "native_lib_size_bytes": 298304,
+              "defined_classes_verified_identical_to_droidguard": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bytedance-metasec",
+      "vendor": "ByteDance",
+      "engine_name": "MetaSec / MSSDK (navi_vm Server-Pushed XOR-0x08 WASI/WASM Bytecode + Request Signer)",
+      "packages": [
+        "com.zhiliaoapp.musically (TikTok)",
+        "com.lemon.lvoverseas (CapCut)"
+      ],
+      "live_status_on_device": "ACTIVE (state updated 2026-12-29T12:54:59Z; 2 live dynamic tasks on disk)",
+      "trigger_mechanism": "Java JNI bridge (ms.bd.o.a0 / com.bytedance.mobsec.metasec.ov.MS) intercepts every API/WebSocket request (onCallToAddSecurityFactor / onCallToWsRequestOpaque) and fetches server-pushed dynamic VM tasks.",
+      "payload_delivery": "Protobuf-wrapped dynamic bytecode tasks saved under files/.msdata/mssdk/ov/.dy/tasks/<id>/{.m,.t}. Task 209 payload contains XOR-0x08 obfuscated Emscripten WASI/WebAssembly module.",
+      "execution_engine": "libmetasec_ov.so (1.83 MB TikTok / 1.93 MB CapCut) embedded navi_vm WASM runtime + libsscronet.so header signing (x-argus, x-ladon, x-gorgon, x-khronos).",
+      "verified_artifacts": {
+        "live_dynamic_tasks": [
+          {
+            "task_id": "209",
+            "path": "/data/user/0/com.zhiliaoapp.musically/files/.msdata/mssdk/ov/.dy/tasks/209/.m",
+            "size_bytes": 88078,
+            "sha256": "2ac8772e04c87805f3f618f0d23ac784c9d0591314f393b4613daa338976e071",
+            "entropy": 5.3718,
+            "mtime_utc": "2026-11-26T08:22:11Z",
+            "protobuf_structure": "field1=14, field2=2, field3=bytes(88033), field4=md5(5c01c43ee11f373507347cc474ff666e), field5=2012",
+            "xor_0x08_decoded_wasi_wasm_symbols": [
+              "wasi_snapshot_preview1",
+              "emscripten_notify_memory_growth",
+              "__wasm_apply_data_relocs",
+              "__wasi_proc_exit",
+              "_initialize",
+              "entry",
+              "sub_10002",
+              "malloc",
+              "calloc",
+              "realloc",
+              "dlfree",
+              "memset"
+            ]
+          },
+          {
+            "task_id": "238",
+            "path": "/data/user/0/com.zhiliaoapp.musically/files/.msdata/mssdk/ov/.dy/tasks/238/.m",
+            "size_bytes": 86593,
+            "sha256": "83979e4d84c578b792d5b6e42728e3d517929e87251aa62571b53ce5241ae40d",
+            "entropy": 5.3947,
+            "mtime_utc": "2026-11-26T08:22:11Z",
+            "protobuf_structure": "field1=18, field2=2, field3=bytes(86548), field4=md5(6a6807480222ffc04de886b1db377ecd), field5=2016"
+          }
+        ],
+        "dex_bridge_classes_count": {
+          "tiktok": 57,
+          "capcut": 104
+        },
+        "dex_bridge_key_classes": [
+          "Lcom/bytedance/mobsec/metasec/ov/MS;",
+          "Lcom/bytedance/mobsec/metasec/ov/MSB;",
+          "Lms/bd/o/a0; (Bill, Francies, Louis, Zeoy)",
+          "Lms/bd/o/n2$a; (onCallToAddSecurityFactor)",
+          "Lms/bd/o/o2$a; (onCallToWSPayloadOpaque, onCallToWsRequestOpaque)"
+        ],
+        "cross_app_fingerprint_proof": {
+          "shared_blob_filename": ".mss_9b8ed9956d7e60469912dd239a0251f93cd1e80d",
+          "size_bytes": 630,
+          "entropy": 7.683,
+          "sha256_prefix_identical_across_tiktok_and_capcut": "14ec8073d025a170",
+          "android_keystore_shared_alias": "HEF_TPK",
+          "capcut_additional_keystore_alias": "SecCache"
+        }
+      }
+    },
+    {
+      "id": "openai-chatgpt-three-layer-stack",
+      "vendor": "OpenAI (+ bundled Persona KYC SDK)",
+      "engine_name": "ChatGPT 3-Layer Stack: Sentinel + Valdi OTA QuickJS Bytecode + Persona Native RASP (libpersonaintegrity.so)",
+      "packages": [
+        "com.openai.chatgpt"
+      ],
+      "live_status_on_device": "Sentinel & Valdi OTA ACTIVE (2026-12-26); Persona Native RASP BUNDLED / DORMANT (KYC-gated)",
+      "layers": {
+        "layer_a_sentinel_and_dpop": {
+          "endpoints": [
+            "/backend-api/sentinel/chat-requirements",
+            "sentinel/heartbeat"
+          ],
+          "headers": [
+            "OpenAI-Sentinel-Chat-Requirements-Token",
+            "X-Sentinel-Payload",
+            "OAI-Device-Id",
+            "OAI-Client-Type",
+            "OAI-Package-Name"
+          ],
+          "mechanisms": [
+            "Google Play StandardIntegrityManager",
+            "Proof-of-Work (proof_of_work_start_time / end_time)",
+            "Hardware-backed AndroidKeyStore DPoP JWT signer (openai.login.dpop.<redacted>, state=1)"
+          ]
+        },
+        "layer_b_valdi_ota_quickjs": {
+          "native_runtime": "libopenai_xplat_export.so (9,388,104 B, SHA-256 73c763398d9d92f2d83e907e399d5194ec40c1826c7fd39eac256a71a85b9b6c)",
+          "update_endpoint": "https://android.chat.openai.com/public-api/",
+          "active_policy_version": 657,
+          "cached_ota_package_sha256": "a4e2ce7af0ed0129bf8be6096dd648ac384314ad8d83d44abae01e7e9246a5a4",
+          "compiled_bytecode_cache": "files/valdi_cache/global/javascript/bytecode.valdiarchive (8,367,820 B, mtime 2026-12-26T07:17:31Z)",
+          "integrity_bridge": "Lcom/openai/valdi/integrity/DeviceIntegrityService; (wired to Sentinel)",
+          "note": "Primary purpose is cross-platform UI/feature OTA delivery (Snap Valdi framework), not covert spyware; included because it executes server-pushed bytecode on-device."
+        },
+        "layer_c_persona_native_rasp": {
+          "native_lib": "lib/arm64-v8a/libpersonaintegrity.so",
+          "size_bytes": 469640,
+          "sha256": "8f2e99b02da2fbe7b1de5ec96bac94c81e3a484656765dfb48c180f7fbf14894",
+          "sdk_origin": "com.withpersona.sdk2 / com.persona.integrity (bundled for identity/age KYC verification)",
+          "dex_signal_categories": [
+            "ANTIDEBUG",
+            "ATTESTATION",
+            "CUSTOM_ROM",
+            "EMULATOR",
+            "HOOK",
+            "INJECTION",
+            "ROOT",
+            "VIRTUALIZATION"
+          ],
+          "jni_and_c_exports": [
+            "persona_rasp_abi_version",
+            "persona_rasp_activation_profile",
+            "persona_rasp_transaction_create",
+            "persona_rasp_transaction_run",
+            "persona_rasp_transaction_reconcile",
+            "persona_rasp_transaction_cancel",
+            "persona_rasp_transaction_destroy",
+            "Java_com_persona_integrity_internal_NativeProbe_nativeStartContinuousDetection",
+            "Java_com_persona_integrity_internal_NativeProbe_nativeStartNativeClassTrigger",
+            "Java_com_persona_integrity_internal_NativeProbe_nativeRunDetectionOnce",
+            "Java_com_persona_integrity_internal_NativeTransactionProbe_nativeRunProtectedTransaction",
+            "Java_com_persona_integrity_internal_NativeTransactionProbe_nativeFlushNativeTelemetry"
+          ],
+          "kernel_and_proc_inspection": [
+            "/proc/self/attr/current",
+            "/proc/self/ns/mnt",
+            "/proc/self/ns/pid",
+            "/proc/self/ns/pid_for_children",
+            "/proc/self/ns/user",
+            "/proc/self/ns/cgroup",
+            "/proc/self/fd",
+            "/proc/self/task",
+            "/proc/self/auxv",
+            "/proc/self/stat",
+            "/proc/self/cmdline",
+            "/proc/self/exe"
+          ],
+          "custom_encrypted_transport": {
+            "embedded_tls": "Standalone mbedTLS 1.3 (bypasses Android Java/OkHttp network stack)",
+            "protocol_id": "PNR1persona-egm8/v1",
+            "ratchet_primitives": [
+              "persona-egm8/v1 handshake",
+              "c2s",
+              "ratchet-ck",
+              "ratchet-key",
+              "ratchet-salt",
+              "ratchet-seed"
+            ],
+            "headers": [
+              "X-Persona-Channel-Id",
+              "X-Persona-Channel-Protocol: 1",
+              "X-Persona-Open-Id",
+              "X-Persona-Transaction-Id",
+              "X-Persona-Batch-Ordinal"
+            ],
+            "hardware_attestation_field": "attestationChainDer"
+          }
+        }
+      }
+    },
+    {
+      "id": "anthropic-claude-umber-finch",
+      "vendor": "Anthropic",
+      "engine_name": "Umber Finch Android Counterpart (assets/tables.bin + Lh32/j Bytecode VM)",
+      "packages": [
+        "com.anthropic.claude (v1.261214.19, versionCode 26121419)"
+      ],
+      "live_status_on_device": "DORMANT & CONTAINED (disabled-user; zero execution traces)",
+      "companion_repo": "https://github.com/JamberTechOfficial/umber-finch-android-forensics",
+      "verified_artifacts": {
+        "encrypted_blob": "assets/tables.bin (59,190 B, STORED, entropy 7.996802, SHA-256 002125268202d3d78b7336ad40b2a99dcca2b5818bdbe6eb54cb157f2203407f)",
+        "decryption": "Lh32/ch;->G AES/GCM/NoPadding with server key from organizations/{organization}/device_check_token or anthropic-sync header",
+        "feature_flags": [
+          "android_mossy_pebble",
+          "android_tawny_lichen"
+        ],
+        "vm_runtime": "70-class Lh32/* JS-like bytecode VM (139 aligned APIs, AndroidKeyStore alias sync_2)",
+        "verified_client_guardrails": "Ld73/b3 path denylist + Lh32/c8 & Lh32/cd SHA-256 allowlist"
+      }
+    }
+  ],
+  "tier_2_standard_attestation_and_ml_runtimes": [
+    {
+      "package": "com.google.android.safetycore",
+      "classification": "On-Device Safety Classifier (Hades / Tartarus)",
+      "evidence": "libtartarus_core.so (13.6 MB) \u2014 LiteRT/TFLite/MediaPipe ImageClassifierGraph & TextClassifierGraph; paired with hades_persephone_risk in GMS DroidGuard."
+    },
+    {
+      "package": "com.google.android.apps.bard + com.google.android.googlequicksearchbox",
+      "classification": "Thin Gemini Shell + Google App delegating to GMS DroidGuard",
+      "evidence": "bard has only 1 native lib; core Gemini runs inside Google App. Verified googleapp_sentinel_events.db is com.google.android.libraries.search.trust.logging.ComplianceEventEntity (local event counter DB, not a VM)."
+    },
+    {
+      "package": "com.suno.android",
+      "classification": "Standard Play Integrity + hCaptcha",
+      "evidence": "device_attestation/nonce + Play StandardIntegrityManager + com.hcaptcha.sdk; Keystore alias suno_user_prefs_key."
+    },
+    {
+      "package": "com.adobe.spark.post",
+      "classification": "Arkose Labs + reCAPTCHA + Facebook Audience Network SDK",
+      "evidence": "adobe-api.arkoselabs.com, www.recaptcha.net. Verified classes5.dex InMemoryDexClassLoader belongs to com.facebook.ads.internal.dynamicloading (Facebook Ads SDK), not an Adobe VM."
+    },
+    {
+      "package": "com.canva.editor",
+      "classification": "Standard Play Integrity",
+      "evidence": "Standard Google Play Integrity SDK only."
+    },
+    {
+      "package": "com.google.android.apps.labs.whisk",
+      "classification": "Standard Play Integrity",
+      "evidence": "StandardIntegrityManager; AndroidKeyStore alias recck."
+    },
+    {
+      "package": "OpenAI Codex CLI (codex-linux-arm64, 309 MB) & Antigravity CLI (agy, 288 MB)",
+      "classification": "Standard CLI Telemetry / Attestation",
+      "evidence": "Codex uses standard Rust AttestationService + OpenTelemetry + /etc/machine-id. Antigravity uses Go Clearcut + Turnstile email/phone verification. Neither bundles an encrypted VM payload."
+    }
+  ],
+  "tier_3_verified_benign_false_positives": [
+    {
+      "package": "notion.id",
+      "flagged_artifact": "7 embedded .wasm modules",
+      "verification_verdict": "BENIGN \u2014 Verified Skia/PDF renderers, Rust Mermaid/math helpers, SQLite WASM, and DOCX/XLSX parsers."
+    },
+    {
+      "package": "com.samsung.android.bixby.agent",
+      "flagged_artifact": "cache/Generated_-1791377945.jar",
+      "verification_verdict": "BENIGN \u2014 Verified standard dynamic AIDL proxy (Lcom/samsung/android/app/usage/IUsageStatsWatcher$Stub_1_Proxy;)."
+    },
+    {
+      "package": "com.samsung.android.smartsuggestions & com.samsung.android.rubin.app",
+      "flagged_artifact": "40 high-entropy assets",
+      "verification_verdict": "BENIGN \u2014 All verified standard 7-Zip (377abcaf271c) localized language packs (assets/localeapks_zipped/*.7z)."
+    },
+    {
+      "package": "com.microsoft.designer & com.speechma.app",
+      "flagged_artifact": "Full APK + runtime + Keystore scan",
+      "verification_verdict": "CLEAN \u2014 Standard MSAL AdalKey in Designer Keystore; no dynamic VM or covert payloads."
+    },
+    {
+      "package": "com.google.android.as & com.google.android.as.oss & com.samsung.android.visionintelligence",
+      "flagged_artifact": "Full APK + runtime scan",
+      "verification_verdict": "CLEAN \u2014 Standard Android System Intelligence / Private Compute Services & Samsung Vision Intelligence."
+    },
+    {
+      "package": "8 installed Chrome WebAPKs (org.chromium.webapk.*)",
+      "flagged_artifact": "Binary AndroidManifest.xml AXML string pools",
+      "verification_verdict": "VERIFIED \u2014 Standard Chromium H2O WebAPK wrappers; no hidden third-party AI PWAs (e.g., Grok/DeepSeek/Perplexity) present."
+    }
+  ]
+}
