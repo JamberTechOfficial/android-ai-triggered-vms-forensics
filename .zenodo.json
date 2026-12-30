@@ -1,0 +1,29 @@
+{
+  "title": "Beyond Umber Finch: Forensic Audit of Server-Triggered VMs, Dynamic Payload Engines & Native RASP Across Android AI Apps",
+  "upload_type": "publication",
+  "publication_type": "report",
+  "description": "Device-wide root forensic audit across 20 Android AI packages, 8 WebAPKs, 2 AI CLIs, and 14 Android Keystore UIDs documenting four Tier-1 server-triggered VM and native RASP architectures: Google DroidGuard (including 18 third-party app_pccache/pcam.jar deployments), ByteDance MetaSec (XOR-0x08 decoded Emscripten WASI/WASM navi_vm tasks and cross-app fingerprint sync), OpenAI ChatGPT (Sentinel + 8.36 MB Valdi OTA QuickJS + Persona libpersonaintegrity.so mbedTLS 1.3 RASP), and Anthropic Claude (Umber Finch Android baseline).",
+  "creators": [
+    {
+      "name": "JamberTechOfficial"
+    }
+  ],
+  "keywords": [
+    "Android Forensics",
+    "DFIR",
+    "DroidGuard",
+    "MetaSec",
+    "WebAssembly",
+    "RASP",
+    "Mobile Security",
+    "AI Security"
+  ],
+  "license": "cc-by-4.0",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/JamberTechOfficial/umber-finch-android-forensics",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-report"
+    }
+  ]
+}

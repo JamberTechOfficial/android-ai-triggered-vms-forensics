@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you reference this multi-AI Android forensic audit, XOR-0x08 WASI decoding proof, ELF symbol tables, or scanner script, please cite it using this metadata."
+title: "Beyond Umber Finch: Forensic Audit of Server-Triggered VMs, Dynamic Payload Engines & Native RASP Across Android AI Apps"
+type: software
+authors:
+  - alias: "JamberTechOfficial"
+    name: "JamberTechOfficial"
+repository-code: "https://github.com/JamberTechOfficial/android-ai-triggered-vms-forensics"
+url: "https://github.com/JamberTechOfficial/android-ai-triggered-vms-forensics"
+version: "1.2.0"
+date-released: "2026-12-30"
+keywords:
+  - android-forensics
+  - dfir
+  - droidguard
+  - metasec
+  - webassembly
+  - rasp
+  - openai
+  - anthropic
+  - umber-finch
+  - mobile-security
+license: "CC-BY-4.0"
